@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 30%, #0a0f1f, #03060c);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated glass orbs for depth */
+.glass-orb {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.25), transparent 70%);
+    border-radius: 50%;
+    top: -150px;
+    right: -100px;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(60px);
+    animation: floatOrb 12s infinite alternate;
+}
+
+.glass-orb-2 {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 70%);
+    border-radius: 50%;
+    bottom: -200px;
+    left: -150px;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(70px);
+    animation: floatOrb2 15s infinite alternate;
+}
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+    100% { transform: translate(-40px, 30px) scale(1.2); opacity: 0.8; }
+}
+
+@keyframes floatOrb2 {
+    0% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+    100% { transform: translate(50px, -40px) scale(1.3); opacity: 0.7; }
+}
+
+/* Main glass container */
+.app-container {
+    max-width: 680px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.glass-card {
+    background: rgba(18, 25, 45, 0.55);
+    backdrop-filter: blur(18px);
+    border-radius: 2.8rem;
+    padding: 1.8rem;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: all 0.3s ease;
+}
+
+/* Title Section with Letter Animation */
+.title-section {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.main-heading {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    background: linear-gradient(125deg, #FFFFFF, #A5F0FF, #C084FC, #60A5FA);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    display: inline-block;
+    font-family: 'Inter', monospace;
+}
+
+.letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px) scale(0.85);
+    animation: letterReveal 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.2) forwards;
+}
+
+@keyframes letterReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.7);
+        filter: blur(8px);
+    }
+    60% {
+        opacity: 0.9;
+        transform: translateY(-2px) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.title-underline {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #3b82f6, #a855f7, transparent);
+    margin: 0.7rem auto 0.5rem;
+    border-radius: 4px;
+}
+
+.smart-tag {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #9bb8e6;
+    font-weight: 400;
+}
+
+/* Info Dashboard - Glass Cards */
+.info-dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.info-glass {
+    background: rgba(10, 18, 30, 0.55);
+    backdrop-filter: blur(8px);
+    border-radius: 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    transition: all 0.25s;
+}
+
+.info-glass:hover {
+    border-color: rgba(96, 165, 250, 0.6);
+    background: rgba(20, 32, 48, 0.7);
+    transform: translateY(-3px);
+}
+
+.info-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-glass h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #e2efff;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.2px;
+}
+
+.info-glass p {
+    font-size: 0.75rem;
+    color: #b8ceff;
+    line-height: 1.45;
+    margin-bottom: 0.7rem;
+}
+
+.info-glass strong {
+    color: #ffd966;
+    font-weight: 600;
+}
+
+.stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.stats-row span {
+    background: rgba(59, 130, 246, 0.2);
+    padding: 3px 10px;
+    border-radius: 40px;
+    font-size: 0.6rem;
+    font-weight: 500;
+    color: #c3dbff;
+    border: 0.5px solid rgba(96, 165, 250, 0.3);
+}
+
+/* Feature highway - horizontal scroll on mobile but wrap */
+.feature-highway {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 2rem;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.feature-chip {
+    font-size: 0.7rem;
+    color: #c9e0ff;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 4px 12px;
+    border-radius: 30px;
+    letter-spacing: 0.3px;
+    backdrop-filter: blur(4px);
+}
+
+/* Calculator Core */
+.calculator-core {
+    background: rgba(5, 12, 22, 0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    padding: 1.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2), 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+#inputbox {
+    width: 100%;
+    height: 90px;
+    background: #030a12;
+    border: none;
+    border-radius: 1.5rem;
+    font-size: 2.4rem;
+    font-weight: 500;
+    text-align: right;
+    padding: 0 1.3rem;
+    margin-bottom: 1.4rem;
+    color: #f0fcff;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    letter-spacing: 1.5px;
+    box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.05);
+    outline: none;
+    transition: 0.2s;
+}
+
+#inputbox:focus {
+    border: 1px solid #3b82f6;
+    background: #05131f;
+}
+
+/* Button Matrix */
+.button-matrix {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.glass-btn {
+    flex: 1;
+    background: rgba(25, 35, 55, 0.8);
+    border: none;
+    padding: 15px 0;
+    border-radius: 1.4rem;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #eef5ff;
+    font-family: 'Inter', system-ui;
+    cursor: pointer;
+    transition: all 0.12s linear;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 3px black;
+}
+
+.number {
+    background: rgba(18, 28, 42, 0.85);
+    font-weight: 600;
+}
+
+.operator {
+    background: rgba(35, 55, 80, 0.85);
+    color: #ffde9e;
+    font-weight: 700;
+}
+
+.special {
+    background: rgba(28, 42, 65, 0.9);
+    color: #9bc0ff;
+    font-weight: 600;
+}
+
+.equal-glow {
+    background: linear-gradient(125deg, #2563eb, #6d28d9);
+    color: white;
+    font-weight: 800;
+    box-shadow: 0 4px 18px rgba(37, 99, 235, 0.5);
+}
+
+.glass-btn:hover {
+    filter: brightness(1.08);
+    background: rgba(40, 55, 80, 0.95);
+}
+
+.operator:hover {
+    background: rgba(55, 85, 120, 0.95);
+}
+
+.equal-glow:hover {
+    background: linear-gradient(125deg, #3b82f6, #7c3aed);
+    transform: scale(0.98);
+}
+
+/* Footer */
+.footer-gloss {
+    text-align: center;
+    margin-top: 1.2rem;
+    font-size: 0.65rem;
+    color: #6c8db0;
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 580px) {
+    .glass-card {
+        padding: 1.2rem;
+    }
+    .main-heading {
+        font-size: 1.9rem;
+        letter-spacing: 2px;
+    }
+    .glass-btn {
+        padding: 11px 0;
+        font-size: 1.2rem;
+    }
+    #inputbox {
+        height: 75px;
+        font-size: 1.9rem;
+    }
+    .info-dashboard {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+    .btn-group {
+        gap: 8px;
+    }
+    .feature-highway {
+        gap: 0.4rem;
+    }
+    .feature-chip {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .glass-btn {
+        padding: 9px 0;
+        font-size: 1rem;
+    }
+    .stats-row span {
+        font-size: 0.55rem;
+    }
+    .info-glass p {
+        font-size: 0.7rem;
+    }
+}

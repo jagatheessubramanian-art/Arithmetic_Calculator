@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Calculator | Glassmorphism</title>
+
+    <!-- ✅ Clean Calculator Favicon -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/992/992651.png" type="image/png">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .glass-btn, .equal-glow {
+            transition: all 0.12s linear;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glass-orb"></div>
+    <div class="glass-orb-2"></div>
+    
+    <div class="app-container">
+        <div class="glass-card">
+
+            <!-- Header -->
+            <div class="title-section">
+                <h1 class="main-heading" id="dynamicTitle">Calculator</h1>
+                <div class="title-underline"></div>
+                <p class="smart-tag">✦ INTELLIGENT ARITHMETIC ✦</p>
+            </div>
+
+            <!-- Info Section -->
+            <div class="info-dashboard">
+                <div class="info-glass">
+                    <div class="info-icon">⚡</div>
+                    <h3>Precision Computing</h3>
+                    <p>Fast and accurate calculations for daily use.</p>
+                    <div class="stats-row">
+                        <span>⏱️ Fast</span>
+                        <span>✅ Accurate</span>
+                        <span>🧠 Smart</span>
+                    </div>
+                </div>
+
+                <div class="info-glass">
+                    <div class="info-icon">🎛️</div>
+                    <h3>Controls</h3>
+                    <p>
+                        AC → Reset · DEL → Backspace · % → Percentage<br>
+                        / * - + → Operators · = → Result
+                    </p>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="feature-highway">
+                <div class="feature-chip">✨ Real-time</div>
+                <div class="feature-chip">⚡ Smart precedence</div>
+                <div class="feature-chip">⌨️ Keyboard support</div>
+            </div>
+
+            <!-- Calculator -->
+            <div class="calculator-core">
+                <input type="text" id="inputbox" placeholder="0" readonly>
+
+                <div class="button-matrix">
+
+                    <div class="btn-group">
+                        <button class="glass-btn special" data-value="AC">AC</button>
+                        <button class="glass-btn special" data-value="DEL">DEL</button>
+                        <button class="glass-btn operator" data-value="%">%</button>
+                        <button class="glass-btn operator" data-value="/">/</button>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="glass-btn number" data-value="7">7</button>
+                        <button class="glass-btn number" data-value="8">8</button>
+                        <button class="glass-btn number" data-value="9">9</button>
+                        <button class="glass-btn operator" data-value="*">*</button>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="glass-btn number" data-value="4">4</button>
+                        <button class="glass-btn number" data-value="5">5</button>
+                        <button class="glass-btn number" data-value="6">6</button>
+                        <button class="glass-btn operator" data-value="-">-</button>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="glass-btn number" data-value="1">1</button>
+                        <button class="glass-btn number" data-value="2">2</button>
+                        <button class="glass-btn number" data-value="3">3</button>
+                        <button class="glass-btn operator" data-value="+">+</button>
+                    </div>
+
+                    <div class="btn-group">
+                        <button class="glass-btn number" data-value="00">00</button>
+                        <button class="glass-btn number" data-value="0">0</button>
+                        <button class="glass-btn number" data-value=".">.</button>
+                        <button class="glass-btn equal-glow" id="equalBtn" data-value="=">=</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-gloss">
+                <span>🔢 Operator precedence</span>
+                <span>✨ Glass UI</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
